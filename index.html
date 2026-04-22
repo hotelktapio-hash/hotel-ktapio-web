@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Ktapio | Tu Descanso Garantizado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS DE COLOR "LUXURY NIGHT" --- */
+        :root {
+            --bg-dark: #0f172a;       /* Fondo Negro Carbón Profundo */
+            --bg-card: rgba(255, 255, 255, 0.03); /* Efecto Cristal para Tarjetas */
+            --text-main: #f8fafc;    /* Texto Blanco Roto (Suave a la vista) */
+            --text-muted: #94a3b8;   /* Texto Gris Suave para descripciones */
+            --accent-gold: #fbbf24;  /* Dorado Elegante para Títulos y Detalles */
+            --accent-btn: #f59e0b;   /* Dorado Naranja para el Botón Principal */
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            margin: 0; 
+            background-color: var(--bg-dark); 
+            color: var(--text-main); 
+            line-height: 1.6;
+        }
+
+        /* --- SECCIÓN HERO (CABECERA) --- */
+        .hero {
+            height: 80vh; /* Ocupa el 80% de la altura de la pantalla */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            /* Aquí puedes poner un degradado sobre una foto real */
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=1200&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+        }
+        .hero h1 { 
+            font-size: 2.8rem; 
+            margin-bottom: 15px; 
+            font-weight: 600; 
+            color: var(--accent-gold); /* Título Dorado */
+            letter-spacing: -1px;
+        }
+        .tagline { 
+            font-size: 1.2rem; 
+            color: var(--text-muted); 
+            max-width: 600px; 
+            margin-bottom: 30px;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container { 
+            max-width: 1000px; 
+            margin: -60px auto 60px; /* Sube las tarjetas sobre el Hero */
+            padding: 20px; 
+        }
+
+        /* --- GRILLA DE SERVICIOS (TARJETAS) --- */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 25px; 
+        }
+        .card {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(10px); /* Efecto Glassmorphism */
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .card:hover { 
+            transform: translateY(-8px); 
+            background-color: rgba(255, 255, 255, 0.06);
+            border-color: rgba(251, 191, 36, 0.3); /* Brillo dorado al pasar el mouse */
+        }
+        .icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+        .card h3 { 
+            font-size: 1.3rem; 
+            margin-bottom: 12px; 
+            color: var(--accent-gold); /* Títulos de tarjeta Dorados */
+        }
+        .card p { font-size: 0.95rem; color: var(--text-muted); }
+
+        /* --- SECCIÓN DE GALERÍA (RECOMENDADA) --- */
+        .gallery { margin-top: 60px; text-align: center; }
+        .gallery h2 { color: var(--accent-gold); margin-bottom: 30px; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item {
+            width: 100%;
+            height: 180px;
+            background-color: #1e293b; /* Gris oscuro para fotos de reserva */
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #475569;
+            font-size: 0.8rem;
+        }
+
+        /* --- BOTÓN DE LLAMADO A LA ACCIÓN --- */
+        .cta-container { text-align: center; margin-top: 60px; }
+        .btn-whatsapp {
+            background-color: var(--accent-btn); /* Fondo Dorado Naranja */
+            color: var(--bg-dark); /* Texto Oscuro */
+            padding: 22px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            font-size: 1.2rem;
+            box-shadow: 0 12px 30px rgba(245, 158, 11, 0.25);
+            transition: all 0.3s ease;
+        }
+        .btn-whatsapp:hover { 
+            background-color: #fca311; 
+            transform: scale(1.05); 
+            box-shadow: 0 15px 35px rgba(245, 158, 11, 0.35);
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer { 
+            text-align: center; 
+            padding: 50px 20px; 
+            color: #475569; 
+            font-size: 0.85rem; 
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <h1>Hotel Ktapio</h1>
+    <p class="tagline">Disfruta de habitaciones impecables en un **entorno libre de ruido**. Atención profesional por nuestro **personal certificado**.</p>
+</section>
+
+<div class="container">
+    
+    <div class="grid">
+        <div class="card">
+            <span class="icon">🤫</span>
+            <h3>Silencio Total</h3>
+            <p>Espacios aislados del ruido exterior para garantizar un sueño reparador y profundo.</p>
+        </div>
+        <div class="card">
+            <span class="icon">🛡️</span>
+            <h3>Personal Certificado</h3>
+            <p>Atención acogedora y profesional para que te sientas en un ambiente seguro y confiable.</p>
+        </div>
+        <div class="card">
+            <span class="icon">🚗</span>
+            <h3>Parqueadero Privado</h3>
+            <p>Zona de parqueo segura y vigilada las 24 horas para tu total tranquilidad.</p>
+        </div>
+    </div>
+
+    <section class="gallery">
+        <h2>Nuestras Habitaciones</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">Equipadas con Smart TV con canales HD y camas de confort superior.</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">Foto Habitación 1</div>
+            <div class="gallery-item">Foto Baño</div>
+            <div class="gallery-item">Foto Fachada</div>
+            <div class="gallery-item">Foto Parqueadero</div>
+        </div>
+    </section>
+
+    <div class="cta-container">
+        <p style="font-size: 1.1rem; color: var(--text-muted);">¿Para qué fecha buscas tu descanso?</p>
+        <a href="https://wa.me/570000000000?text=Hola,%20vi%20tu%20anuncio%20y%20quiero%20reservar." class="btn-whatsapp">
+            Reservar por WhatsApp
+        </a>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Hotel Ktapio Profesional. Todos los derechos reservados.<br>
+    Medellín / Anorí, Antioquia.
+</footer>
+
+</body>
+</html>
